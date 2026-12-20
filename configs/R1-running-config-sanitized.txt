@@ -1,0 +1,80 @@
+version 15.4
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R1
+!
+ip dhcp excluded-address 192.168.10.1 192.168.10.49
+ip dhcp excluded-address 192.168.20.1 192.168.20.49
+!
+ip dhcp pool USERS
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ip dhcp pool IT
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+!
+ip cef
+no ipv6 cef
+!
+username netadmin privilege 15 secret 5 [REDACTED]
+!
+ip ssh version 2
+ip domain-name lab.example
+!
+spanning-tree mode pvst
+!
+interface GigabitEthernet0/0/0
+ description Uplink to SW1 Gi0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/0.10
+ description USERS VLAN 10 Gateway
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+ ip access-group USERS-INBOUND in
+!
+interface GigabitEthernet0/0/0.20
+ description IT VLAN 20 Gateway
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+ip classless
+ip flow-export version 9
+!
+ip access-list extended USERS-INBOUND
+ deny icmp 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255 echo
+ permit ip any any
+ip access-list standard MANAGEMENT-ACCESS
+ permit 192.168.20.0 0.0.0.255
+ deny any
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ access-class MANAGEMENT-ACCESS in
+ login local
+ transport input ssh
+line vty 5 15
+ access-class MANAGEMENT-ACCESS in
+ login local
+ transport input ssh
+!
+end
