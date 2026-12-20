@@ -47,7 +47,15 @@ The final policy denies ICMP echo requests initiated from USERS to IT while allo
 - [Sanitized R1 configuration](configs/R1-running-config-sanitized.txt)
 - [Sanitized SW1 configuration](configs/SW1-running-config-sanitized.txt)
 
-Local working artifact: `enterprise-network-final.pkt` (Cisco Packet Tracer 9.0.1). The original and troubleshooting copies are separate local checkpoints. Before making the working simulation publicly available, review a separate publication copy for embedded lab credentials and configuration backups. Public repository publication has not yet occurred.
+### Download the lab
+
+[Download the Packet Tracer simulation](enterprise-network-publication.pkt)
+
+- Version: Cisco Packet Tracer 9.0.1
+- SSH username: `netadmin`
+- Demonstration password: `PortfolioLab-01-Demo!`
+
+These are intentionally public, isolated lab credentials. Do not reuse them elsewhere.
 
 ## Reproduction and validation
 
@@ -63,4 +71,4 @@ Open the final lab in Cisco Packet Tracer, inspect the device configurations and
 - SW1 required privilege-level remediation after reboot. The corrected session was verified; persistence across another SW1 reboot was not tested.
 - DHCP counters and SSH version displays showed simulator-specific discrepancies explored in the troubleshooting report; causes or vendor design intent were not fully established. The uplink's negotiated speed remained 100 Mbps with no observed errors.
 
-Technical implementation and documentation are complete; repository publication and independent technical assessment remain pending. CCNA and AZ-104 are in progress, not earned certifications.
+Technical implementation and documentation are complete; the downloadable simulation is included, and independent technical assessment remains pending. CCNA and AZ-104 are in progress, not earned certifications.
